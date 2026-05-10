@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sovereign Elite | Private Wealth</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Luxury Background Elements -->
+    <div class="luxury-bg">
+        <div class="light-sweep"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <div id="app">
+        <!-- Login Portal -->
+        <div id="login-screen" class="screen active">
+            <div class="login-wrapper">
+                <div class="brand-crest">
+                    <i class="fas fa-chess-knight"></i>
+                </div>
+                <h1 class="brand-title">SOVEREIGN</h1>
+                <p class="brand-subtitle">Private Wealth Management</p>
+                
+                <div class="login-form" id="login-module">
+                    <form id="login-form">
+                        <div class="form-group">
+                            <input type="text" id="username" class="lux-input" placeholder="Sovereign Identification (Name)" required autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="pin" class="lux-input" placeholder="Access PIN" required autocomplete="off">
+                        </div>
+                        <button type="submit" class="gold-btn" style="width: 100%; margin-top: 15px;">
+                            <span>Authorize Access</span><i class="fas fa-unlock"></i>
+                        </button>
+                    </form>
+                    <div style="text-align: center; margin-top: 25px;">
+                        <a href="#" id="toggle-register" style="color: var(--text-med); text-decoration: none; font-size: 0.85rem; transition: 0.3s;">New to Sovereign? <span style="color: var(--gold-primary);">Initialize Vault</span></a>
+                    </div>
+                </div>
+
+                <div class="login-form" id="register-module" style="display:none;">
+                    <form id="register-form">
+                        <div class="form-group">
+                            <input type="text" id="reg-username" class="lux-input" placeholder="Full Legal Name" required autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="reg-mobile" class="lux-input" placeholder="Mobile Number" required autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="reg-pin" class="lux-input" placeholder="Create Secure PIN" required autocomplete="off">
+                        </div>
+                        <button type="submit" class="gold-btn" style="width: 100%; margin-top: 15px; border-color: var(--success); color: var(--success);">
+                            <span>Create Private Vault</span><i class="fas fa-plus"></i>
+                        </button>
+                    </form>
+                    <div style="text-align: center; margin-top: 25px;">
+                        <a href="#" id="toggle-login" style="color: var(--text-med); text-decoration: none; font-size: 0.85rem; transition: 0.3s;">Existing Client? <span style="color: var(--gold-primary);">Authorize Access</span></a>
+                    </div>
+                </div>
+                <div class="secure-footer">
+                    <i class="fas fa-shield-halved"></i> <span>Military-Grade Encryption</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Interface -->
+        <div id="dashboard-screen" class="screen">
+            <header class="app-header">
+                <div class="header-brand">
+                    <i class="fas fa-chess-knight"></i>
+                    <span>SOVEREIGN <span class="thin">ELITE</span></span>
+                </div>
+                <div class="header-actions">
+                    <button id="noti-btn" class="icon-circle" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge" id="noti-badge">0</span>
+                    </button>
+                    <div class="user-profile" id="profile-trigger">
+                        <div class="user-details">
+                            <span class="welcome-text">Account Holder</span>
+                            <span class="user-name" id="user-display-name">Client</span>
+                        </div>
+                        <div class="avatar" id="user-avatar">CL</div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="dashboard-grid">
+                <!-- Main Portfolio Column -->
+                <div class="portfolio-col">
+                    <div class="hero-card">
+                        <div class="hero-bg-watermark"><i class="fas fa-chess-knight"></i></div>
+                        <div class="hero-header">
+                            <span class="hero-title"><i class="fas fa-chart-pie"></i> Total Liquid Assets</span>
+                            <button id="privacy-toggle" class="icon-circle sm" title="Toggle Privacy">
+                                <i class="fas fa-eye-slash" id="privacy-icon"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="balance-wrapper">
+                            <span class="currency">BDT</span>
+                            <h2 id="balance-amount" class="masked">******</h2>
+                        </div>
+                        
+                        <div class="hero-footer-stats">
+                            <div class="time-lock" id="balance-access-timer">
+                                <i class="fas fa-lock clock-icon"></i> 
+                                <span>Calculating sync...</span>
+                            </div>
+                            <div class="growth-indicator">
+                                <i class="fas fa-arrow-trend-up"></i>
+                                <span class="perc">+14.2%</span>
+                                <span class="dim">30 Days</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Action Panels Instead of Modals -->
+                    <div class="inline-panels-container">
+                        <!-- Deposit Box -->
+                        <div class="panel-box">
+                            <div class="panel-head">
+                                <h5><i class="fas fa-arrow-down text-success"></i> INBOUND DEPOSIT</h5>
+                            </div>
+                            <div class="panel-body flex-row">
+                                <input type="number" id="inline-dep-amount" class="lux-input" placeholder="Amount (BDT)">
+                                <button id="inline-dep-btn" class="lux-btn border-success"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Withdraw Box -->
+                        <div class="panel-box">
+                            <div class="panel-head">
+                                <h5><i class="fas fa-arrow-up text-danger"></i> OUTBOUND WITHDRAW</h5>
+                            </div>
+                            <div class="panel-body flex-col">
+                                <div class="flex-row">
+                                    <input type="number" id="inline-with-amount" class="lux-input" placeholder="Amount (BDT)">
+                                </div>
+                                <div class="flex-row mt-2">
+                                   <input type="text" id="inline-with-reason" class="lux-input" placeholder="Reason...">
+                                   <button id="inline-with-btn" class="lux-btn border-danger"><i class="fas fa-minus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- P2P Internal Transfer -->
+                        <div class="panel-box full-grid">
+                            <div class="panel-head">
+                                <h5><i class="fas fa-satellite text-gold"></i> INTERNAL NODE TRANSFER (P2P)</h5>
+                            </div>
+                            <div class="panel-body wire-grid">
+                                <input type="text" id="inline-trans-target" class="lux-input" placeholder="Receiver Identity (Name)">
+                                <input type="number" id="inline-trans-amount" class="lux-input" placeholder="Amount (BDT)">
+                                <button id="inline-trans-btn" class="lux-btn border-gold"><i class="fas fa-paper-plane"></i> Transmit Target</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Titanium Card Suite -->
+                    <div class="card-section-wrapper">
+                        <div class="card-showcase">
+                            <div class="titanium-card" id="premium-card">
+                                <div class="card-texture"></div>
+                                <div class="card-content">
+                                    <div class="c-top">
+                                        <div class="chip-group">
+                                            <i class="fas fa-microchip chip-icon"></i>
+                                            <i class="fas fa-wifi fa-rotate-90 contactless-icon"></i>
+                                        </div>
+                                        <div class="c-top-right">
+                                            <span class="card-tier">ELITE</span>
+                                            <div class="qr-code-box" id="card-qr-scan" title="Scan to fund account">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=SovereignElite&color=D4AF37&bgcolor=2a2a2d" alt="Scan QR">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="c-middle">
+                                        <div class="card-number" id="digital-card-number">
+                                            <span>••••</span> <span>••••</span> <span>••••</span> <span class="visible" id="card-last-four">4455</span>
+                                        </div>
+                                    </div>
+                                    <div class="c-bottom">
+                                        <div class="c-info">
+                                            <label>AUTHORIZED HOLDER</label>
+                                            <div class="c-name" id="card-holder-name">CLIENT</div>
+                                        </div>
+                                        <div class="c-info text-right" id="c-expiry-block">
+                                            <label>EXPIRES</label>
+                                            <div class="c-date">12/28</div>
+                                        </div>
+                                        <div class="c-info text-right" id="c-cvv-block" style="display:none;">
+                                            <label>CVV</label>
+                                            <div class="c-date" style="color:var(--gold-primary);">882</div>
+                                        </div>
+                                        <i class="fab fa-cc-mastercard brand-logo"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="freeze-overlay" id="freeze-overlay">
+                                    <i class="fas fa-lock"></i>
+                                    <span>CARD FROZEN</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Powerful Card Control Dock -->
+                        <div class="card-control-dock">
+                            <div class="dock-item" id="btn-reveal-card" title="Show sensitive data">
+                                <i class="fas fa-eye"></i>
+                                <span>Reveal</span>
+                            </div>
+                            <div class="dock-item" id="btn-freeze-card">
+                                <i class="fas fa-snowflake"></i>
+                                <span id="freeze-text">Freeze</span>
+                            </div>
+                            <div class="dock-item" id="btn-share-card">
+                                <i class="fas fa-share-nodes"></i>
+                                <span>Share</span>
+                            </div>
+                            <div class="dock-item" id="btn-limit-card">
+                                <i class="fas fa-sliders"></i>
+                                <span>Limits</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ledger Column -->
+                <div class="ledger-col">
+                    <div class="ledger-card">
+                        <div class="ledger-head">
+                            <h3>Transaction Ledger</h3>
+                            <div class="status-dot">
+                                <span></span> Live
+                            </div>
+                        </div>
+                        <div class="ledger-body" id="transaction-list">
+                            <!-- Transactions populated here -->
+                            <div class="empty-ledger">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                <p>No records found in ledger.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Public Payment Gateway Screen (via Share Link) -->
+        <div id="payment-screen" class="screen">
+            <div class="login-wrapper" style="width: 100%; max-width: 480px; text-align: center;">
+                <div class="brand">
+                    <i class="fas fa-shield-halved"></i>
+                    <h1>SOVEREIGN GATEWAY</h1>
+                    <p style="color:var(--text-med); margin-top:10px;">Secure External Fund Bridge</p>
+                </div>
+                
+                <div id="payment-card-display" style="margin: 30px 0;">
+                    <!-- Auto Injected Card -->
+                </div>
+
+                <div class="login-form">
+                    <div class="form-group">
+                        <input type="number" id="guest-pay-amount" class="lux-input" placeholder="Amount to Transmit (BDT)" style="width:100%; text-align:center; font-size:1.1rem;">
+                    </div>
+                    <button id="guest-pay-btn" class="gold-btn" style="width:100%; padding: 15px; margin-top:20px;">
+                        <span>Authorize Transmission</span><i class="fas fa-paper-plane"></i>
+                    </button>
+                    <a href="?" style="display:inline-block; margin-top: 20px; color: var(--gold-primary); text-decoration: none; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase;">&larr; Return Home</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Global Modal System -->
+        <div id="modal-container" class="modal-backdrop">
+            <div class="modal-dialog">
+                <button class="modal-close"><i class="fas fa-xmark"></i></button>
+                <div id="modal-body" class="modal-content"></div>
+            </div>
+        </div>
+
+        <!-- Premium Toasts -->
+        <div id="toast-container" class="toast-area"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script type="module" src="firebase.js"></script>
+    <script src="utils.js"></script>
+    <script src="auth.js"></script>
+    <script src="bank.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
